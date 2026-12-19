@@ -17,6 +17,12 @@ for submission_id in submission_ids[:30]:
     print(f"id: {submission_id}\tstatus: {r.status_code}")
     response_dict = r.json()
 
+    # Refactor to use a try-except block
+    try:
+        comments = response_dict['descendants']
+    except KeyError:
+        comments = 0
+
     # Build a dictionary for each article.
     submission_dict = {
         'title': response_dict['title'],
